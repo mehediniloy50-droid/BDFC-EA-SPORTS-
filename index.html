@@ -3,100 +3,245 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>FC Mobile Community Hub</title>
+    <title>BDFC Champions League | Official Site</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@700&family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
     <style>
-        body { font-family: Arial, sans-serif; margin: 0; padding: 20px; background-color: #0f172a; color: #fff; }
-        h1, h2 { color: #38bdf8; text-align: center; }
-        .container { max-width: 900px; margin: 0 auto; }
-        .card { background: #1e293b; padding: 20px; border-radius: 10px; margin-bottom: 20px; border: 1px solid #334155; }
-        table { width: 100%; border-collapse: collapse; margin-top: 10px; }
-        th, td { border: 1px solid #334155; padding: 10px; text-align: center; }
-        th { background-color: #0284c7; }
-        .btn { background: #22c55e; color: white; padding: 8px 12px; border: none; border-radius: 5px; cursor: pointer; font-weight: bold; }
-        .btn:hover { background: #16a34a; }
-        .badge { background: #eab308; color: #000; padding: 3px 8px; border-radius: 5px; font-weight: bold; }
+        :root {
+            --uefa-dark: #020617;
+            --uefa-card: #0f172a;
+            --uefa-blue: #0284c7;
+            --uefa-cyan: #38bdf8;
+            --uefa-gold: #f59e0b;
+            --text-light: #f8fafc;
+        }
+
+        body {
+            font-family: 'Poppins', sans-serif;
+            background-color: var(--uefa-dark);
+            color: var(--text-light);
+            margin: 0;
+            padding: 0;
+        }
+
+        /* UEFA Gradient Header & Banner */
+        header {
+            background: linear-gradient(180deg, rgba(2,6,23,0.85) 0%, rgba(15,23,42,0.95) 100%), 
+                        url('https://images.unsplash.com/photo-1508098682722-e99c43a406b2?auto=format&fit=crop&w=1350&q=80');
+            background-size: cover;
+            background-position: center;
+            padding: 50px 20px;
+            text-align: center;
+            border-bottom: 3px solid var(--uefa-cyan);
+            box-shadow: 0 0 25px rgba(56, 189, 248, 0.3);
+        }
+
+        header h1 {
+            font-family: 'Cinzel', serif;
+            font-size: 3rem;
+            margin: 0;
+            letter-spacing: 3px;
+            text-transform: uppercase;
+            background: linear-gradient(90deg, #fff, var(--uefa-cyan));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        header p {
+            color: #94a3b8;
+            font-size: 1.1rem;
+            margin-top: 10px;
+        }
+
+        /* Navigation Bar */
+        nav {
+            background: #030712;
+            display: flex;
+            justify-content: center;
+            gap: 15px;
+            padding: 15px;
+            border-bottom: 1px solid #1e293b;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+
+        nav a {
+            color: var(--text-light);
+            text-decoration: none;
+            font-weight: 600;
+            font-size: 0.9rem;
+            text-transform: uppercase;
+            padding: 8px 18px;
+            border-radius: 20px;
+            transition: 0.3s;
+        }
+
+        nav a:hover, nav a.active {
+            background: var(--uefa-blue);
+            color: #fff;
+            box-shadow: 0 0 10px rgba(2, 132, 199, 0.6);
+        }
+
+        .container { max-width: 1000px; margin: 30px auto; padding: 0 15px; }
+
+        /* UEFA Card Design */
+        .uefa-card {
+            background: var(--uefa-card);
+            border: 1px solid #1e293b;
+            border-radius: 12px;
+            padding: 25px;
+            margin-bottom: 30px;
+            box-shadow: 0 10px 20px rgba(0, 0, 0, 0.5);
+        }
+
+        .section-title {
+            font-family: 'Cinzel', serif;
+            font-size: 1.8rem;
+            color: var(--uefa-cyan);
+            border-left: 4px solid var(--uefa-cyan);
+            padding-left: 12px;
+            margin-top: 0;
+            text-transform: uppercase;
+        }
+
+        /* Match Center */
+        .match-center {
+            display: flex;
+            justify-content: space-around;
+            align-items: center;
+            background: rgba(2, 132, 199, 0.1);
+            border: 1px solid rgba(56, 189, 248, 0.2);
+            padding: 20px;
+            border-radius: 10px;
+            margin-top: 15px;
+        }
+
+        .team { font-size: 1.2rem; font-weight: bold; width: 35%; text-align: center; }
+        .score { 
+            font-size: 1.8rem; 
+            background: var(--uefa-blue); 
+            padding: 8px 20px; 
+            border-radius: 8px; 
+            font-weight: bold;
+            box-shadow: 0 0 10px rgba(56, 189, 248, 0.4);
+        }
+
+        /* Table Design */
+        table { width: 100%; border-collapse: collapse; margin-top: 15px; }
+        th, td { padding: 14px; text-align: center; border-bottom: 1px solid #1e293b; }
+        th { background: #030712; color: var(--uefa-cyan); text-transform: uppercase; font-size: 0.85rem; }
+
+        .btn-uefa {
+            background: linear-gradient(90deg, var(--uefa-blue), var(--uefa-cyan));
+            color: #fff;
+            padding: 10px 22px;
+            border: none;
+            border-radius: 25px;
+            font-weight: bold;
+            cursor: pointer;
+            text-decoration: none;
+            display: inline-block;
+            text-transform: uppercase;
+            font-size: 0.85rem;
+            box-shadow: 0 0 15px rgba(56, 189, 248, 0.3);
+            transition: 0.3s;
+        }
+
+        .btn-uefa:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 0 25px rgba(56, 189, 248, 0.6);
+        }
+
+        .badge-gold { background: var(--uefa-gold); color: #000; padding: 4px 10px; border-radius: 12px; font-weight: bold; }
     </style>
 </head>
 <body>
 
-<div class="container">
-    <h1>🎮 FC Mobile Bangladesh Community</h1>
+<header>
+    <h1><i class="fa-solid fa-star"></i> BDFC Champions League</h1>
+    <p>The Ultimate Destination for FC Mobile Tournaments & Transfers</p>
+</header>
 
-    <!-- SECTION 1: Tournament Details -->
-    <div class="card">
-        <h2>🏆 FC Mobile Champions Cup 2026</h2>
-        <p><strong>ফ্রি এন্ট্রি!</strong> টুর্নামেন্টে জয়ী হলে পাবেন ১,০০০ পয়েন্ট ও স্পেশাল রোল।</p>
-        <ul>
-            <li><strong>ফরম্যাট:</strong> Knockout (1v1)</li>
-            <li><strong>ম্যাচ টাইম:</strong> রাত ৮:০০ টা</li>
-            <li><strong>রেজিস্ট্রেশন ডেডলাইন:</strong> ২৯ আগস্ট, ২০২৬</li>
-        </ul>
+<nav>
+    <a href="#matches" class="active">Matches</a>
+    <a href="#tournament">Tournament</a>
+    <a href="#auction">IPL Auction</a>
+    <a href="#transfer">Transfer Market</a>
+</nav>
+
+<div class="container">
+
+    <div class="uefa-card" id="matches">
+        <h2 class="section-title"><i class="fa-solid fa-bolt"></i> Match Center</h2>
+        <div class="match-center">
+            <div class="team"><i class="fa-solid fa-shield-halved"></i> Dhaka Strikers</div>
+            <div class="score">2 - 1</div>
+            <div class="team">Chittagong Kings <i class="fa-solid fa-shield-halved"></i></div>
+        </div>
     </div>
 
-    <!-- SECTION 2: Player Auction (IPL Style) -->
-    <div class="card">
-        <h2>🔨 Live Player Auction (IPL Style)</h2>
-        <p>বর্তমান নিলামে থাকা প্লেয়ার:</p>
+    <div class="uefa-card" id="tournament">
+        <h2 class="section-title"><i class="fa-solid fa-trophy"></i> Champions Cup 2026</h2>
+        <p><strong><i class="fa-solid fa-gift"></i> Prize Pool:</strong> 2,000 Coins + Champion Role</p>
+        <p><strong><i class="fa-solid fa-diagram-project"></i> Format:</strong> Group Stage + Knockout</p>
+        <br>
+        <a href="https://forms.google.com" target="_blank" class="btn-uefa"><i class="fa-solid fa-pen-to-square"></i> Register Team</a>
+    </div>
+
+    <div class="uefa-card" id="auction">
+        <h2 class="section-title"><i class="fa-solid fa-gavel"></i> Live Player Auction</h2>
         <table>
             <thead>
                 <tr>
-                    <th>Player Name</th>
-                    <th>OVR / Position</th>
+                    <th>Player</th>
+                    <th>OVR / Pos</th>
                     <th>Base Price</th>
-                    <th>Current Bid</th>
+                    <th>Highest Bid</th>
                     <th>Action</th>
                 </tr>
             </thead>
             <tbody>
                 <tr>
-                    <td>Ronaldo (Prime)</td>
+                    <td><strong>C. Ronaldo</strong></td>
                     <td>101 ST</td>
                     <td>500 Coins</td>
-                    <td><span class="badge" id="bid-price">1200 Coins</span></td>
-                    <td><button class="btn" onclick="placeBid()">Bid +100 Coins</button></td>
+                    <td><span class="badge-gold" id="live-bid">1,500 Coins</span></td>
+                    <td><button class="btn-uefa" onclick="placeBid()"><i class="fa-solid fa-plus"></i> Bid +100</button></td>
                 </tr>
             </tbody>
         </table>
     </div>
 
-    <!-- SECTION 3: Transfer Market -->
-    <div class="card">
-        <h2>⚽ Club Transfer Market</h2>
-        <p>প্লেয়ার কিনুন বা নিজের প্লেয়ার বিক্রি করতে রিকোয়েস্ট পাঠান:</p>
+    <div class="uefa-card" id="transfer">
+        <h2 class="section-title"><i class="fa-solid fa-right-left"></i> Transfer Market</h2>
         <table>
             <thead>
                 <tr>
                     <th>Seller Club</th>
                     <th>Player Name</th>
-                    <th>Asking Price</th>
+                    <th>Price</th>
                     <th>Status</th>
                 </tr>
             </thead>
             <tbody>
                 <tr>
                     <td>Dhaka Strikers</td>
-                    <td>Mbappe (100 LW)</td>
+                    <td>K. Mbappe (100 LW)</td>
                     <td>800 Coins</td>
-                    <td><button class="btn" style="background:#0284c7;">Buy Now</button></td>
-                </tr>
-                <tr>
-                    <td>Chittagong Kings</td>
-                    <td>Messi (99 RW)</td>
-                    <td>950 Coins</td>
-                    <td><span style="color: #ef4444; font-weight: bold;">SOLD</span></td>
+                    <td><a href="https://forms.google.com" target="_blank" class="btn-uefa" style="padding: 6px 14px;">Buy Now</a></td>
                 </tr>
             </tbody>
         </table>
     </div>
+
 </div>
 
 <script>
-    // Simple JavaScript Demo for Live Auction
-    let currentBid = 1200;
+    let bidAmount = 1500;
     function placeBid() {
-        currentBid += 100;
-        document.getElementById("bid-price").innerText = currentBid + " Coins";
-        alert("আপনার বিড সফল হয়েছে! বর্তমান দাম: " + currentBid + " Coins");
+        bidAmount += 100;
+        document.getElementById('live-bid').innerText = bidAmount.toLocaleString() + " Coins";
     }
 </script>
 
