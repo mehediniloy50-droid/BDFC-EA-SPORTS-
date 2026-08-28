@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>FC Mobile Community Hub</title>
+    <style>
+        body { font-family: Arial, sans-serif; margin: 0; padding: 20px; background-color: #0f172a; color: #fff; }
+        h1, h2 { color: #38bdf8; text-align: center; }
+        .container { max-width: 900px; margin: 0 auto; }
+        .card { background: #1e293b; padding: 20px; border-radius: 10px; margin-bottom: 20px; border: 1px solid #334155; }
+        table { width: 100%; border-collapse: collapse; margin-top: 10px; }
+        th, td { border: 1px solid #334155; padding: 10px; text-align: center; }
+        th { background-color: #0284c7; }
+        .btn { background: #22c55e; color: white; padding: 8px 12px; border: none; border-radius: 5px; cursor: pointer; font-weight: bold; }
+        .btn:hover { background: #16a34a; }
+        .badge { background: #eab308; color: #000; padding: 3px 8px; border-radius: 5px; font-weight: bold; }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <h1>🎮 FC Mobile Bangladesh Community</h1>
+
+    <!-- SECTION 1: Tournament Details -->
+    <div class="card">
+        <h2>🏆 FC Mobile Champions Cup 2026</h2>
+        <p><strong>ফ্রি এন্ট্রি!</strong> টুর্নামেন্টে জয়ী হলে পাবেন ১,০০০ পয়েন্ট ও স্পেশাল রোল।</p>
+        <ul>
+            <li><strong>ফরম্যাট:</strong> Knockout (1v1)</li>
+            <li><strong>ম্যাচ টাইম:</strong> রাত ৮:০০ টা</li>
+            <li><strong>রেজিস্ট্রেশন ডেডলাইন:</strong> ২৯ আগস্ট, ২০২৬</li>
+        </ul>
+    </div>
+
+    <!-- SECTION 2: Player Auction (IPL Style) -->
+    <div class="card">
+        <h2>🔨 Live Player Auction (IPL Style)</h2>
+        <p>বর্তমান নিলামে থাকা প্লেয়ার:</p>
+        <table>
+            <thead>
+                <tr>
+                    <th>Player Name</th>
+                    <th>OVR / Position</th>
+                    <th>Base Price</th>
+                    <th>Current Bid</th>
+                    <th>Action</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr>
+                    <td>Ronaldo (Prime)</td>
+                    <td>101 ST</td>
+                    <td>500 Coins</td>
+                    <td><span class="badge" id="bid-price">1200 Coins</span></td>
+                    <td><button class="btn" onclick="placeBid()">Bid +100 Coins</button></td>
+                </tr>
+            </tbody>
+        </table>
+    </div>
+
+    <!-- SECTION 3: Transfer Market -->
+    <div class="card">
+        <h2>⚽ Club Transfer Market</h2>
+        <p>প্লেয়ার কিনুন বা নিজের প্লেয়ার বিক্রি করতে রিকোয়েস্ট পাঠান:</p>
+        <table>
+            <thead>
+                <tr>
+                    <th>Seller Club</th>
+                    <th>Player Name</th>
+                    <th>Asking Price</th>
+                    <th>Status</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr>
+                    <td>Dhaka Strikers</td>
+                    <td>Mbappe (100 LW)</td>
+                    <td>800 Coins</td>
+                    <td><button class="btn" style="background:#0284c7;">Buy Now</button></td>
+                </tr>
+                <tr>
+                    <td>Chittagong Kings</td>
+                    <td>Messi (99 RW)</td>
+                    <td>950 Coins</td>
+                    <td><span style="color: #ef4444; font-weight: bold;">SOLD</span></td>
+                </tr>
+            </tbody>
+        </table>
+    </div>
+</div>
+
+<script>
+    // Simple JavaScript Demo for Live Auction
+    let currentBid = 1200;
+    function placeBid() {
+        currentBid += 100;
+        document.getElementById("bid-price").innerText = currentBid + " Coins";
+        alert("আপনার বিড সফল হয়েছে! বর্তমান দাম: " + currentBid + " Coins");
+    }
+</script>
+
+</body>
+</html>
